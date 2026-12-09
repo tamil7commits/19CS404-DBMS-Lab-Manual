@@ -1,191 +1,189 @@
-# Experiment 4: Aggregate Functions, Group By and Having Clause
+# Experiment 7: PL/SQL – Variables, Control Structures and Loops
 
 ## AIM
-To study and implement aggregate functions, GROUP BY, and HAVING clause with suitable examples.
+To write and execute simple PL/SQL programs using variables, loops, and conditional statements.
+
 
 ## THEORY
 
-### Aggregate Functions
-These perform calculations on a set of values and return a single value.
+PL/SQL, which stands for Procedural Language extensions to the Structured Query Language (SQL). It is a combination of SQL along with the procedural features of programming languages.
 
-- **MIN()** – Smallest value  
-- **MAX()** – Largest value  
-- **COUNT()** – Number of rows  
-- **SUM()** – Total of values  
-- **AVG()** – Average of values
+Syntax:
+sql
+DECLARE 
+   <declarations section> 
+BEGIN 
+   <executable command(s)>
+EXCEPTION 
+   <exception handling> 
+END;
 
-**Syntax:**
-```sql
-SELECT AGG_FUNC(column_name) FROM table_name WHERE condition;
+
+### Basic Components of PL/SQL Block:
+- DECLARE: Section to declare variables and constants.
+- BEGIN: The execution section that contains PL/SQL statements.
+- EXCEPTION: Handles errors or exceptions that occur in the program.
+- END: Marks the end of the PL/SQL block.
+
+# PL/SQL Programs – Steps and Expected Output
+
+## 1. Write a PL/SQL program to find the Greatest of Two Numbers
+## Steps:
+1. Declare two numeric variables and initialize them.
+2. Use an IF statement to compare the values.
+3. Display the greater number using DBMS_OUTPUT.PUT_LINE.
+## Expected Output:
+Greater number is: 80
+## Program:
 ```
-### GROUP BY
-Groups records with the same values in specified columns.
-**Syntax:**
-```sql
-SELECT column_name, AGG_FUNC(column_name)
-FROM table_name
-GROUP BY column_name;
+DECLARE
+    num1 NUMBER := 80;  -- First number
+    num2 NUMBER := 50;  -- Second number
+BEGIN
+    IF num1 > num2 THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num1);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num2);
+    END IF;
+END;
 ```
-### HAVING
-Filters the grouped records based on aggregate conditions.
-**Syntax:**
-```sql
-SELECT column_name, AGG_FUNC(column_name)
-FROM table_name
-GROUP BY column_name
-HAVING condition;
+## Output:
+![image](https://github.com/user-attachments/assets/1bc3a150-941a-4fd4-9808-819ff732fd15)
+
+## 2. Write a PL/SQL program to Calculate Sum of First N Natural Numbers
+
+### Steps:
+- Declare a variable n and assign a value (e.g., 10).
+- Initialize a sum variable to 0.
+- Use a WHILE loop to iterate from 1 to n, adding each number to the sum.
+- Display the result using DBMS_OUTPUT.PUT_LINE.
+
+Expected Output:  
+Sum of first 10 natural numbers is: 55
+## Program:
 ```
+SET SERVEROUTPUT ON;
+DECLARE
+    n NUMBER := 10;       -- Number up to which sum is calculated
+    i NUMBER := 1;        -- Loop counter
+    total_sum NUMBER := 0; -- To store the sum
+BEGIN
+    WHILE i <= n LOOP
+        total_sum := total_sum + i;
+        i := i + 1;
+    END LOOP;
 
-**Question 1**
---
-![{C4EAD905-5F81-49D6-BEAD-08963A5DB43E}](https://github.com/user-attachments/assets/f7cf2b25-37df-47ed-990a-88a959aad7bc)
-
-```sql
-select Medication,count() as TotalPrescriptions
-from Prescriptions
-group by Medication
+    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers is: ' || total_sum);
+END;
 ```
+## Output:
+![image](https://github.com/user-attachments/assets/f7bc37f8-0155-4ee2-ba78-2873aed05fa3)
 
-**Output:**
+## 3. Write a PL/SQL program to generate Fibonacci series
 
-![{999353BE-84CC-4020-BA6E-EA016385FAF6}](https://github.com/user-attachments/assets/a9545fb8-8dd7-4b00-9f35-236d1a2adb83)
+### Steps:
+- Declare the variable n to indicate how many terms to generate.
+- Initialize the first two Fibonacci numbers (0 and 1).
+- Use a loop to generate the next terms using the formula c = a + b.
+- Print each term in the series.
 
-**Question 2**
----
-![{5DD58B65-315D-4DB4-9109-81AA63EF2CB5}](https://github.com/user-attachments/assets/f2e6a7c7-f85d-4cad-8db9-f13bb3f92bf0)
-
-```sql
-select DoctorID,count() as TotalPrescriptions from Prescriptions
-group by DoctorID
+Expected Output:  
+n = 7  
+Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
+## Program:
 ```
+SET SERVEROUTPUT ON;
 
-**Output:**
+DECLARE
+    n NUMBER := 7;     -- Number of terms in the series
+    a NUMBER := 0;     -- First term
+    b NUMBER := 1;     -- Second term
+    c NUMBER;          -- Next term
+    i NUMBER := 3;     -- Counter starting from 3 since first two terms are already known
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Fibonacci sequence:');
+    DBMS_OUTPUT.PUT_LINE(a);
+    DBMS_OUTPUT.PUT_LINE(b);
 
-![{FA459BF6-05A7-4193-B80E-813A17BC37A8}](https://github.com/user-attachments/assets/7d84fcff-941e-4f70-ac37-b186554589bb)
-
-**Question 3**
-![{EEB04734-2C71-471A-9B3A-1E816F522C47}](https://github.com/user-attachments/assets/33560868-4663-4285-9fed-26ed73683330)
-
-
-```sql
-SELECT PatientID,COUNT() as TotalRecords
-from MedicalRecords
-group by PatientID
+    WHILE i <= n LOOP
+        c := a + b;
+        DBMS_OUTPUT.PUT_LINE(c);
+        a := b;
+        b := c;
+        i := i + 1;
+    END LOOP;
+END;
 ```
+## Output:
+![image](https://github.com/user-attachments/assets/27d45d8b-1201-45a8-b6c8-eabb7e9c0594)
 
-**Output:**
+## 4. Write a PL/SQL Program to display the number in Reverse Order
 
-![{7DA39C03-67A4-4D6A-9E1E-12033232E3BC}](https://github.com/user-attachments/assets/2fb7982d-47a5-4d32-bfa6-d26eead47073)
+### Steps:
+- Declare a variable n and assign a value (e.g., 1535).
+- Use a loop to extract each digit using modulo and reverse the number.
+- Display the reversed number.
 
-
-**Question 4**
----
-![{0BF1E2DC-751E-46A5-A5E1-281EB2B62289}](https://github.com/user-attachments/assets/bfb51534-6964-4a2d-9e00-bd8e563ca133)
-
-
-```sql
-select name,length(name) as length from customer
-ORDER BY LENGTH(name) DESC
-LIMIT 1
-
+Expected Output:  
+n = 1535  
+Reversed number is 5351
+## Program:
 ```
+SET SERVEROUTPUT ON;
 
-**Output:**
+DECLARE
+    n NUMBER := 1535;       -- Original number
+    original NUMBER := 1535;-- To keep the original number for display
+    reversed NUMBER := 0;   -- To store the reversed number
+    digit NUMBER;           -- To extract each digit
+BEGIN
+    WHILE n > 0 LOOP
+        digit := MOD(n, 10);              -- Get the last digit
+        reversed := reversed * 10 + digit;-- Build the reversed number
+        n := TRUNC(n / 10);               -- Remove the last digit
+    END LOOP;
 
-![{F55D891C-13BC-4A19-918A-E7FC1198BD84}](https://github.com/user-attachments/assets/b3736946-5409-4b97-84cc-6214c8bb1fe0)
-
-
-**Question 5**
----
-![{48B19B28-4975-4601-8A17-4807F6A71D73}](https://github.com/user-attachments/assets/35da9886-25a1-45fa-bfec-b26a0372443a)
-
-
-```sql
-select sum(income) as 'total_income' from employee
-where age>=40
+    DBMS_OUTPUT.PUT_LINE('n = ' || original);
+    DBMS_OUTPUT.PUT_LINE('Reversed number is ' || reversed);
+END;
 ```
+## Output:
+![image](https://github.com/user-attachments/assets/3196f759-ca57-493d-888a-d3d2f4904635)
 
-**Output:**
+## 5. Write a PL/SQL program to find the largest of three numbers
 
-![{EED6A9DE-B6A8-4AA1-88CD-D0AEE424A1DD}](https://github.com/user-attachments/assets/34d7f6ee-bd6c-4ab6-a2a3-edb6da5e6650)
+### Steps:
+- Declare three numeric variables a, b, and c.
+- Use nested IF-ELSIF-ELSE conditions to find the largest among the three.
+- Display the largest number.
 
-
-**Question 6**
-![{535B9A25-A992-44B8-95A1-48F871E0F127}](https://github.com/user-attachments/assets/53db6d45-1bbf-42dd-850b-4478873ca6e6)
-
-
-```sql
-select COUNT(DISTINCT(salesman_id)) as 'COUNT' FROM orders
+Expected Output:  
+a = 10, b = 9, c = 15  
+Largest of three number is 15
+## Program:
 ```
+SET SERVEROUTPUT ON;
 
-**Output:**
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 9;
+    c NUMBER := 15;
+    largest NUMBER;
+BEGIN
+    IF a >= b AND a >= c THEN
+        largest := a;
+    ELSIF b >= a AND b >= c THEN
+        largest := b;
+    ELSE
+        largest := c;
+    END IF;
 
-![{8ED24307-016F-4CC2-9274-C52518ECF991}](https://github.com/user-attachments/assets/8b4327ed-507b-4622-b661-7caae5f14a81)
-
-
-**Question 7**
----
-![{024D2596-7B12-4155-8102-0B19E8C148DB}](https://github.com/user-attachments/assets/471c2ed3-115c-48d1-935b-f50eba65198f)
-
-
-```sql
-select max(age) - min(age) as 'age_difference' from employee
+    DBMS_OUTPUT.PUT_LINE('a = ' || a || ', b = ' || b || ', c = ' || c);
+    DBMS_OUTPUT.PUT_LINE('Largest of three number is ' || largest);
+END;
 ```
-
-**Output:**
-
-![{75234451-6E7B-4C2E-AFBC-F01C4C92B866}](https://github.com/user-attachments/assets/b95f18f6-5b9b-488b-a16d-d166827598e9)
-
-
-**Question 8**
----
-![{C37A31C9-DB3D-46E9-825D-E4E8F6FCEDA9}](https://github.com/user-attachments/assets/816d8f02-fa5a-4a13-931d-9bf45c9dd957)
-
-
-```sql
-select category_id, sum(price*category_id) as 'Revenue' from products
-group by category_id
-having Revenue > 25
-```
-
-**Output:**
-
-![{1D0D9F97-C574-4D3E-AD9F-95210D4C3012}](https://github.com/user-attachments/assets/612cce80-0dc2-4e6a-9c99-f245bcbd8f37)
-
-
-**Question 9**
----
-![{640C8FAD-AE6D-49F8-B061-9A87510D067D}](https://github.com/user-attachments/assets/71d9668a-276a-4a4f-8639-7d8ce5b2c4d6)
-
-
-```sql
-select PatientID,COUNT(*) AS 'TotalRecords' from MedicalRecords
-group by PatientID
-HAVING TotalRecords > 3
-```
-
-**Output:**
-
-![{36CB33B5-20BC-4B47-A97C-4BAA5319C36B}](https://github.com/user-attachments/assets/0186a549-5974-4a8a-9021-ab5a198b4c6a)
-
-
-**Question 10**
----
-![{6BBD9AC7-4DA6-4C27-8D8D-717B1BFC5E17}](https://github.com/user-attachments/assets/c2205938-7bba-43c0-9de7-dbed18de9ab8)
-
-
-```sql
-select category_id,count(*) as COUNT FROM products
-group by category_id
-having category_id>2
-```
-
-**Output:**
-
-![{20F7198D-1790-4B85-9D27-C42AE4475B11}](https://github.com/user-attachments/assets/8044026c-f4db-43ce-977e-b3d0b7e35172)
-
-
+## Output:
+![image](https://github.com/user-attachments/assets/101333eb-64a2-4a7c-9a20-3708e49e2d7a)
 
 ## RESULT
-Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.
-
+Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
